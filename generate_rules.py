@@ -9,7 +9,7 @@ for i, domain in enumerate(domains, start=1):
     rules.append({
         "id": i,
         "priority": 1,
-        "action": {type: "block"},
+        "action": {"type": "block"},
         "condition": {
             "urlFilter": f"||{domain}",
             "resourceTypes": ["main_frame"]
