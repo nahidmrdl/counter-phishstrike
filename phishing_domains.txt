@@ -1,0 +1,3 @@
+example-phish.com
+badbank-login.net
+shady-site.org
