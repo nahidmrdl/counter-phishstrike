@@ -1,0 +1,45 @@
+ ┌────────────────────┐
+ │  User installs or  │
+ │  reloads extension │
+ └─────────┬──────────┘
+           │
+           ▼
+ ┌────────────────────────────┐
+ │ chrome.runtime.onInstalled │
+ └─────────┬──────────────────┘
+           │
+           │ Run updateRules() immediately
+           ▼
+ ┌────────────────────────────┐
+ │ Fetch phishing feed        │
+ │ → Extract domains          │
+ │ → Deduplicate              │
+ │ → Limit to 4800            │
+ │ → Install blocking rules   │
+ └─────────┬──────────────────┘
+           │
+           │ Create alarm:
+           │ chrome.alarms.create("refreshPhishList", every 24h)
+           ▼
+   (Service Worker goes idle)
+────────────────────────────────────────────
+           (Time passes…)
+────────────────────────────────────────────
+           ▼
+ ┌────────────────────────────┐
+ │ Alarm fires after 24 hours │
+ │   alarm.name === "refreshPhishList"? │
+ │   YES → updateRules() again │
+ └─────────┬──────────────────┘
+           │
+           ▼
+     (Repeat forever)
+────────────────────────────────────────────
+Also on browser startup:
+────────────────────────────────────────────
+           ▼
+ ┌────────────────────────────┐
+ │ chrome.runtime.onStartup   │
+ │   → Create same alarm      │
+ │   → Run updateRules() now  │
+ └────────────────────────────┘
