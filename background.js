@@ -28,11 +28,27 @@ async function updateRules() {
       addRules: rules
     });
 
+
     console.log(`Counter PhishStrike: loaded ${rules.length} dynamic rules`);
   } catch (e) {
     console.error("Counter PhishStrike: failed to load dynamic rules", e);
   }
 }
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message.action === "refreshRules") {
+        updateRules().then(() => {
+            chrome.declarativeNetRequest.getDynamicRules().then(rules => {
+                sendResponse({ success: true, count: rules.length });
+            });
+        }).catch(err => {
+            console.error(err);
+            sendResponse({ success: false });
+        });
+        return true; 
+    }
+});
+
 
 chrome.runtime.onInstalled.addListener(async () => {
   await updateRules();

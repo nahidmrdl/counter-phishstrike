@@ -1,28 +1,40 @@
 <!DOCTYPE html>
-
 <html>
 <head>
     <title>Counter PhishStrike</title>
     <style>
         body {
-            width: 200px;
+            width: 220px;
             padding: 10px;
             font-family: Arial, sans-serif;
         }
         #status {
             font-weight: bold;
-            color: crimson;
+            padding: 5px;
+            border-radius: 4px;
+            text-align: center;
         }
+        .green { background-color: #4CAF50; color: white; }
+        .yellow { background-color: #FFC107; color: black; }
+        .red { background-color: #F44336; color: white; }
+        button {
+            width: 100%;
+            padding: 5px;
+            margin-top: 8px;
+            background-color: #2196F3;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        button:hover { background-color: #0b7dda; }
     </style>
 </head>
-
 <body>
     <h2>Counter PhishStrike</h2>
-    <div id="status">Checking...</div>
+    <div id="status" class="yellow">Checking...</div>
+    <button id="refreshBtn">Refresh Now</button>
+    <button id="viewListBtn">View Blocked Domains</button>
+    <script src="popup.js"></script>
 </body>
-
-
-
-
-
 </html>
