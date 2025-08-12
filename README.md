@@ -100,7 +100,7 @@ counter-phishstrike/
 ## Installation (Developer Mode)
 1. **Clone this repo**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/counter-phishstrike.git
+   git clone https://github.com/nahidmrdl/counter-phishstrike.git
    cd counter-phishstrike
    ```
 2. **Open Chrome Extensions**
