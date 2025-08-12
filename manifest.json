@@ -1,5 +1,8 @@
 {
     "manifest_version":3,
+    "host_permissions": [
+        "<all_urls>"
+    ],
     "name": "Counter PhishStrike",
     "description":"Block phishing websites in real-time",
     "version": "1.0",
